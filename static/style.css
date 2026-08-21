@@ -1,0 +1,89 @@
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f4f4;
+}
+
+.chat-container {
+    width: 500px;
+    margin: 50px auto;
+    background: rgba(255, 255, 255, 0.308);
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.messages-box {
+    height: 380px;
+    overflow-y: auto;
+    border: 1px solid #ddd;
+    padding: 12px;
+    background: #fafafa8c;
+    border-radius: 8px;
+    margin-bottom: 12px;
+}
+
+/* Message styling */
+.msg {
+    padding: 10px 14px;
+    margin: 8px 0;
+    max-width: 70%;
+    border-radius: 12px;
+    line-height: 1.4;
+}
+
+/* User bubble */
+.user {
+    background-color: #0b5ed7;
+    color: white;
+    margin-left: auto;
+    text-align: right;
+}
+
+/* Bot bubble */
+.bot {
+    background-color: #1aaa55;
+    color: white;
+    margin-right: auto;
+}
+
+/* Input area */
+.input-area {
+    display: flex;
+    gap: 10px;
+}
+
+#userInput {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+}
+
+#sendBtn {
+    padding: 10px 16px;
+    border: none;
+    background: #286bd0;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.msg {
+    margin-bottom: 10px;
+    padding: 8px 12px;
+    border-radius: 12px;
+    max-width: 85%;
+}
+
+.msg.user {
+    background: #3a7adb;
+    color: white;
+    margin-left: auto;
+}
+
+.msg.bot {
+    background: #b7ee12;
+    color: #000;
+    margin-right: auto;
+}
+

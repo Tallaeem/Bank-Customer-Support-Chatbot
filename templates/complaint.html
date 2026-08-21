@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Complaint Portal</title>
+    <style>
+        body { font-family: Arial; background: #f2f2f2; padding: 40px; }
+        .box {
+            width: 450px; margin: auto; background: white; padding: 25px;
+            border-radius: 10px; box-shadow: 0 0 10px #aaa;
+        }
+        input, textarea {
+            width: 100%; padding: 10px; margin-top: 10px;
+            border: 1px solid #aaa; border-radius: 5px;
+        }
+        button {
+            background: #007bff; color: white; padding: 10px 20px;
+            border: none; border-radius: 5px; margin-top: 15px; cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2>Submit Complaint</h2>
+
+    <input id="name" placeholder="Your Name">
+    <input id="contact" placeholder="Contact Number / Email">
+    <textarea id="issue" placeholder="Describe your complaint..."></textarea>
+
+    <button onclick="submitComplaint()">Submit</button>
+
+    <p id="result"></p>
+</div>
+
+<br><br>
+
+<div class="box">
+    <h2>Track Complaint</h2>
+
+    <input id="track_id" placeholder="Enter Complaint ID">
+
+    <button onclick="trackComplaint()">Check Status</button>
+
+    <p id="track_result"></p>
+</div>
+
+<script>
+function submitComplaint() {
+    fetch('/submit_complaint', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({
+            name: document.getElementById("name").value,
+            contact: document.getElementById("contact").value,
+            issue: document.getElementById("issue").value
+        })
+    })
+    .then(res => res.json())
+    .then(data => {
+        document.getElementById("result").innerHTML =
+            "✔ " + data.message + "<br>Complaint ID: <b>" + data.complaint_id + "</b>";
+    });
+}
+
+function trackComplaint() {
+    fetch('/track_complaint', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({
+            id: document.getElementById("track_id").value
+        })
+    })
+    .then(res => res.json())
+    .then(data => {
+        if (!data.found) {
+            document.getElementById("track_result").innerHTML = "❌ Complaint not found.";
+        } else {
+            let d = data.details;
+            document.getElementById("track_result").innerHTML =
+                "<b>Name:</b> " + d.name + "<br>" +
+                "<b>Issue:</b> " + d.issue + "<br>" +
+                "<b>Status:</b> " + d.status;
+        }
+    });
+}
+</script>
+
+</body>
+</html>
